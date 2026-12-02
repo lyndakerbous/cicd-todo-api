@@ -1,3 +1,5 @@
+name: CI
+
 on:
   push:
     branches: [main]
@@ -42,6 +44,9 @@ jobs:
 
       - name: Tests unitaires
         run: npm test
+
+      - name: Migration de la base de données
+        run: npm run db:migrate
 
       - name: Tests d'intégration
         run: npm run test:integration
