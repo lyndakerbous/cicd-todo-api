@@ -1,0 +1,20 @@
+name: 3 - Installation App
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installer les dépendances
+        run: npm install
