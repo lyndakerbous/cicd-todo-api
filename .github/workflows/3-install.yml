@@ -11,10 +11,11 @@ jobs:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
 
-      - name: Configurer Node.js
+      - name: Configurer Node.js avec cache npm
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
       - name: Installer les dépendances
-        run: npm install
+        run: npm ci
