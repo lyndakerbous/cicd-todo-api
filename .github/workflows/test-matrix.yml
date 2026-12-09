@@ -90,7 +90,7 @@ jobs:
     name: Notification Succès Build
     runs-on: ubuntu-latest
     needs: build
-    if: success()
+    if: always() && needs.build.result == 'success'
 
     steps:
       - name: Notifier le succès sur Discord
@@ -98,13 +98,13 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
-          args: " Build bien réussi pour ${{ github.repository }} !"
+          args: "Build bien réussi pour ${{ github.repository }} !"
 
   notify-failure:
     name: Notification Échec Build
     runs-on: ubuntu-latest
     needs: build
-    if: failure() && needs.build.result == 'failure'
+    if: always() && needs.build.result == 'failure'
 
     steps:
       - name: Notifier l'échec sur Discord
