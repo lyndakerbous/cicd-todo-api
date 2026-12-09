@@ -76,6 +76,9 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      - name: Simuler un échec du build
+        run: exit 1
+
       - name: Build
         run: npm run build
 
