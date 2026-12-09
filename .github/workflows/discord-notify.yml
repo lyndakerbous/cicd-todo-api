@@ -1,0 +1,20 @@
+# Fichier : .github/workflows/discord-notify.yml
+name: Notification Discord
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    name: Envoyer un message sur Discord
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Envoyer coucou sur Discord
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        with:
+          args: "coucou"
