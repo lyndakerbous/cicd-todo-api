@@ -1,4 +1,3 @@
-# Fichier : .github/workflows/discord-notify.yml
 name: Notification Discord
 
 on:
@@ -12,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Envoyer coucou sur Discord
+      - name: Envoyer coucou avec le nom du dépôt
         uses: Ilshidur/action-discord@master
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
-          args: "coucou"
+          args: "coucou depuis ${{ github.repository }}"
